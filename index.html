@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Chronological Channel Mixer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Personal YouTube tool</p>
+      <h1>Chronological Channel Mixer</h1>
+      <p>
+        Enter one or more YouTube channel handles, choose optional date cutoffs,
+        and get a merged list of videos sorted by publish date.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Build a video list</h2>
+
+      <form id="playlist-form">
+        <label for="api-key">YouTube Data API key</label>
+        <div class="inline-inputs">
+          <input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="AIza..." required />
+          <label class="checkbox-label">
+            <input id="remember-key" type="checkbox" />
+            remember on this browser
+          </label>
+        </div>
+        <p class="help">
+          The key stays in your browser. For GitHub Pages, restrict it to your GitHub Pages URL and the YouTube Data API.
+        </p>
+
+        <label for="channels">Channel handles or URLs</label>
+        <textarea id="channels" name="channels" rows="6" required placeholder="@AmazingPhil&#10;@danielhowell&#10;https://www.youtube.com/@DanAndPhil"></textarea>
+        <p class="help">
+          Supported: <code>@handle</code>, <code>handle</code>, <code>youtube.com/@handle</code>, <code>youtube.com/channel/UC...</code>, and old <code>youtube.com/user/...</code> URLs.
+        </p>
+
+        <div class="grid two-cols">
+          <div>
+            <label for="date-from">From date</label>
+            <input id="date-from" name="dateFrom" type="date" />
+          </div>
+          <div>
+            <label for="date-to">To date</label>
+            <input id="date-to" name="dateTo" type="date" />
+          </div>
+        </div>
+
+        <div class="grid two-cols">
+          <div>
+            <label for="sort-order">Sort order</label>
+            <select id="sort-order" name="sortOrder">
+              <option value="asc" selected>Older to newer</option>
+              <option value="desc">Newer to older</option>
+            </select>
+          </div>
+          <div>
+            <label for="max-per-channel">Max videos per channel, optional</label>
+            <input id="max-per-channel" name="maxPerChannel" type="number" min="1" step="1" placeholder="No limit" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="submit-button" type="submit">Fetch videos</button>
+          <button id="clear-button" type="button" class="secondary">Clear results</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card status-card" aria-live="polite">
+      <h2>Status</h2>
+      <div id="status">Ready.</div>
+    </section>
+
+    <section class="card results-card" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title">Results</h2>
+          <p id="summary" class="help">No videos loaded yet.</p>
+        </div>
+        <button id="copy-links-button" type="button" class="secondary" disabled>Copy video links</button>
+      </div>
+      <ol id="results" class="video-list"></ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
